@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Fake Job Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI-Based Fake Job Detection System</h1>
+
+        <p>
+            Protect yourself from online job scams using Artificial Intelligence
+            and Machine Learning.
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <textarea
+                name="job_description"
+                placeholder="Paste your job description here..."
+                required></textarea>
+
+            <br><br>
+
+            <button type="submit">Analyze Job</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

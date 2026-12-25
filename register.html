@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | AI Job Shield</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a, #6d28d9);
+            background-size: 300% 300%;
+            animation: backgroundMove 10s infinite alternate;
+        }
+
+        @keyframes backgroundMove {
+            0% { background-position: left; }
+            100% { background-position: right; }
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            background: rgba(255,255,255,0.97);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #172554;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #4f46e5;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .strength {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-top: 9px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            width: 0%;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .strength-text {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #64748b;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 12px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(79,70,229,0.3);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #4f46e5;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media(max-width: 480px) {
+            .register-container {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="logo">🛡️</div>
+
+    <h1>Create Account</h1>
+
+    <p class="subtitle">
+        Join AI Job Shield and protect yourself from job fraud.
+    </p>
+
+    <form action="{{ url_for('register') }}" method="POST"
+          onsubmit="return validateForm()">
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" name="username"
+                   placeholder="Enter your username"
+                   required minlength="3">
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email"
+                   required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+
+            <div class="password-box">
+                <input type="password" id="password"
+                       name="password"
+                       placeholder="Create a password"
+                       required minlength="8">
+
+                <button type="button" class="toggle"
+                        onclick="togglePassword('password', this)">
+                    Show
+                </button>
+            </div>
+
+            <div class="strength">
+                <div class="strength-bar" id="strengthBar"></div>
+            </div>
+
+            <p class="strength-text" id="strengthText">
+                Password strength
+            </p>
+        </div>
+
+        <div class="input-group">
+            <label>Confirm Password</label>
+
+            <div class="password-box">
+                <input type="password" id="confirmPassword"
+                       placeholder="Confirm your password"
+                       required minlength="8">
+
+                <button type="button" class="toggle"
+                        onclick="togglePassword('confirmPassword', this)">
+                    Show
+                </button>
+            </div>
+        </div>
+
+        <button type="submit" class="register-btn" id="registerBtn">
+            Create Account →
+        </button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Login Here</a>
+    </div>
+
+    <div class="footer">
+        © 2026 AI Job Shield | Fake Job Detection System
+    </div>
+
+</div>
+
+<script>
+
+    function togglePassword(id, button) {
+
+        const field = document.getElementById(id);
+
+        if (field.type === "password") {
+            field.type = "text";
+            button.innerText = "Hide";
+        } else {
+            field.type = "password";
+            button.innerText = "Show";
+        }
+    }
+
+    const password = document.getElementById("password");
+
+    password.addEventListener("input", function() {
+
+        const value = password.value;
+        const bar = document.getElementById("strengthBar");
+        const text = document.getElementById("strengthText");
+
+        let score = 0;
+
+        if (value.length >= 8) score++;
+        if (/[A-Z]/.test(value)) score++;
+        if (/[0-9]/.test(value)) score++;
+        if (/[^A-Za-z0-9]/.test(value)) score++;
+
+        const levels = [
+            { width: "0%", color: "#e2e8f0", label: "Password strength" },
+            { width: "25%", color: "#ef4444", label: "Weak password" },
+            { width: "50%", color: "#f97316", label: "Fair password" },
+            { width: "75%", color: "#eab308", label: "Good password" },
+            { width: "100%", color: "#22c55e", label: "Strong password" }
+        ];
+
+        bar.style.width = levels[score].width;
+        bar.style.background = levels[score].color;
+        text.innerText = levels[score].label;
+    });
+
+    function validateForm() {
+
+        const pass = document.getElementById("password").value;
+        const confirm = document.getElementById("confirmPassword").value;
+
+        if (pass !== confirm) {
+            alert("Passwords do not match!");
+            return false;
+        }
+
+        if (pass.length < 8) {
+            alert("Password must contain at least 8 characters.");
+            return false;
+        }
+
+        return true;
+    }
+
+</script>
+
+</body>
+</html>
